@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Quests &amp; Streak Pet — Solo Leveling System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a082c76f09a69b28===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'system-cyan': '#0EA5E9',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'light-primary': '#006591',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0EA5E9',
+        'light-on-primary-container': '#003751',
+        'light-secondary': '#3C627D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B8DFFE',
+        'light-on-secondary-container': '#3D637D',
+        'light-tertiary': '#8A5100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DE8712',
+        'light-on-tertiary-container': '#4D2B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FAFF',
+        'light-on-background': '#171C20',
+        'light-surface': '#F6FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F4FA',
+        'light-surface-container': '#EAEEF4',
+        'light-surface-container-high': '#E4E8EE',
+        'light-on-surface': '#171C20',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6E7881',
+        'light-outline-variant': '#BEC8D2',
+        'dark-primary': '#89CEFF',
+        'dark-on-primary': '#00344D',
+        'dark-primary-container': '#0EA5E9',
+        'dark-on-primary-container': '#003751',
+        'dark-secondary': '#A5CBE9',
+        'dark-on-secondary': '#04344C',
+        'dark-secondary-container': '#234B64',
+        'dark-on-secondary-container': '#94BAD7',
+        'dark-tertiary': '#FFB86E',
+        'dark-on-tertiary': '#492900',
+        'dark-tertiary-container': '#DE8712',
+        'dark-on-tertiary-container': '#4D2B00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1418',
+        'dark-on-background': '#DEE3E9',
+        'dark-surface': '#0F1418',
+        'dark-surface-container-lowest': '#0A0F13',
+        'dark-surface-container-low': '#171C20',
+        'dark-surface-container': '#1B2024',
+        'dark-surface-container-high': '#252B2F',
+        'dark-on-surface': '#DEE3E9',
+        'dark-on-surface-variant': '#BEC8D2',
+        'dark-outline': '#88929B',
+        'dark-outline-variant': '#3E4850',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface min-h-screen flex justify-center">
+  <div class="w-full max-w-md min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface relative pb-24">
+
+    <!-- Top System Header (Shared Shell) -->
+    <header class="sticky top-0 z-20 px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System Online" class="inline-block w-2 h-2 rounded-full bg-system-cyan"></span>
+        <span class="font-headline text-title-md text-light-primary dark:text-dark-primary uppercase tracking-wider" data-design-text-token="title-md">SL // SYSTEM</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">STREAK 14D</span>
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-label-sm uppercase">
+          <span data-design-text-token="label-sm">C-RANK</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Quest & Shadow Pet Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- [ QUEST INFO ] Header & Countdown -->
+      <section class="relative p-gutter-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary flex flex-col gap-gutter-sm">
+        <span aria-hidden="true" class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-system-cyan"></span>
+        <span aria-hidden="true" class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-system-cyan"></span>
+        <span aria-hidden="true" class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-system-cyan"></span>
+        <span aria-hidden="true" class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-system-cyan"></span>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">[ QUEST INFO ]</span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-success text-on-success font-mono text-label-sm uppercase">
+            <span data-design-text-token="label-sm">STREAK +14%</span>
+          </span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface uppercase text-balance">Preparation to Become Powerful</h1>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Reset Window</span>
+          <span id="countdown-timer" class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">04:18:32</span>
+        </div>
+      </section>
+
+      <!-- Daily Streak Shadow Companion & Recovery -->
+      <section class="p-gutter-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5v0VCRO-0g9bWtthEcgpxXdiG8xQSPIuWPHeYBWXBgd6H-lZbO5DEkD8nidmeWZ5fOKdG665b9k1RNAOGxuqVmzaTZugW65ob9KSPrhIeMHekOiMS29xdKOPrH8hnHxe1jwJXZE0QllZVVnAgc6CriUnjF-NGb_mUETfL-6lgfwT3mW-0vtk1nbXNGCTvKtwvByykDNboxckrZizsgH-bjVZ1MeoIwiVBMPmXfUx2hYrdiDGFcM06dQ" alt="Shadow Pet Beru spectral companion" class="w-16 h-16 rounded-sm object-cover border border-light-primary dark:border-dark-primary shrink-0" data-stitch-original-src="e9b33c9ff1372b1a===../../images/shadow_pet_beru.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="title-md">Shadow Pet: Beru</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-mono text-label-sm uppercase" data-design-text-token="label-sm">S-RANK</span>
+            </div>
+            <p id="streak-pet-status" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">14D STREAK // +14% SUMMON POWER</p>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Clears feed shadow growth.</span>
+              <a href="../skills-gacha/SkillsGacha.html#shadow-summons" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase underline shrink-0" data-design-text-token="label-sm">Summon</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">SAME-DAY STREAK RESTORE</span>
+            <span id="restore-allowance" class="font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums uppercase" data-design-text-token="label-sm">5 / 5 LEFT THIS MONTH</span>
+          </div>
+          <button id="streak-restore-btn" type="button" onclick="handleStreakRestore()" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase shrink-0">
+            <span data-design-text-token="label-sm">Test Break</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Physical Missions (Workout Goals) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="headline-md">Physical Missions</h2>
+          <span class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">SENSOR &amp; VISION TRACKED // STR · SPD · AGI · VIT</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Push-ups (Machine Vision Detector) -->
+          <article id="pushup-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="pushup-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">100 Push-ups</h3>
+              <span id="pushup-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">65 / 100</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">videocam</span>
+                <span id="pushup-sensor-status" class="font-mono text-label-sm uppercase" data-design-text-token="label-sm">CV VISION DETECTOR · LIVE</span>
+              </div>
+              <button type="button" onclick="openCameraOverlay()" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase underline shrink-0">
+                <span data-design-text-token="label-sm">Camera View</span>
+              </button>
+            </div>
+            <div class="w-full h-1.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div id="pushup-bar" class="h-full bg-system-cyan rounded-sm" style="width: 65%;"></div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">+1 STR // +40 XP</span>
+              <button id="pushup-btn" type="button" onclick="incrementPushups(10)" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary font-label text-label-lg uppercase">
+                <span data-design-text-token="label-lg">CV Scan +10</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Squats (Cleared — Dimmed & Crossed Out) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant opacity-70 flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through" data-design-text-token="title-md">100 Squats</h3>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">100 / 100</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">POSE VISION · VERIFIED</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">+1 STR // +40 XP</span>
+            </div>
+          </article>
+
+          <!-- 5km Tempo Run -->
+          <article id="run-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="run-title" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">5.0 km Tempo Run</h3>
+              <span id="run-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">3.2 / 5.0 km</span>
+            </header>
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">sensors</span>
+              <span class="font-mono text-label-sm uppercase" data-design-text-token="label-sm">GPS + CADENCE SENSOR · ACTIVE</span>
+            </div>
+            <div class="w-full h-1.5 rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div id="run-bar" class="h-full bg-system-cyan rounded-sm" style="width: 64%;"></div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">+1 SPD, +1 VIT // +60 XP</span>
+              <button id="run-btn" type="button" onclick="incrementRun()" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary font-label text-label-lg uppercase">
+                <span data-design-text-token="label-lg">Sync +1 km</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Intelligence Missions (School / Career To-Dos) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="headline-md">Intelligence Missions</h2>
+            <span class="font-mono text-label-sm text-light-secondary dark:text-dark-secondary uppercase" data-design-text-token="label-sm">SCHOOL &amp; CAREER // INT</span>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleNewMissionForm()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg uppercase tracking-wider border border-light-primary dark:border-dark-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_task</span>
+            <span data-design-text-token="label-lg">New</span>
+          </button>
+        </div>
+
+        <!-- Quick-Add Custom Mission Form -->
+        <form id="new-mission-form" hidden onsubmit="addCustomMission(event)" class="p-gutter-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary flex flex-col gap-gutter-sm">
+          <label for="mission-title-input" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">NEW INTELLIGENCE / WORKOUT MISSION</label>
+          <input id="mission-title-input" type="text" required placeholder="e.g., Complete Linear Algebra Problem Set" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button type="button" onclick="toggleNewMissionForm()" class="px-gutter-sm py-gutter-xs font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button type="submit" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg uppercase">
+              <span data-design-text-token="label-lg">Register Quest</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="intel-mission-list" class="flex flex-col gap-gutter-sm">
+          <!-- Algorithms Study -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Graph Algorithms Problem Set</h3>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">2 / 3</span>
+            </header>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">+2 INT // +50 XP</span>
+              <button type="button" onclick="markCleared(this)" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg uppercase">
+                <span data-design-text-token="label-lg">Complete</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Career Spec (Cleared — Dimmed & Crossed Out) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant opacity-70 flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through" data-design-text-token="title-md">Q4 System Architecture Spec</h3>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 / 1</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">+2 INT // +60 XP</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">COMPLETED</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom System Dock (Shared Shell) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-5">
+      <a href="../status-window/StatusWindow.html" class="py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs border-t-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Status</span>
+      </a>
+      <a href="DailyQuests.html" aria-current="page" class="py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs border-t-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_turned_in</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Quests</span>
+      </a>
+      <a href="../dungeon/Dungeon.html" class="py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs border-t-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">swords</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Dungeon</span>
+      </a>
+      <a href="../skills-gacha/SkillsGacha.html" class="py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs border-t-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Skills</span>
+      </a>
+      <a href="../leaderboard/Leaderboard.html" class="py-gutter-sm flex flex-col items-center justify-center gap-gutter-xs border-t-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Ranks</span>
+      </a>
+    </nav>
+
+    <!-- Machine Vision Camera Overlay -->
+    <div id="cv-camera-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="cv-overlay-title" class="fixed inset-0 z-50 bg-dark-surface-container-lowest/95 flex items-center justify-center p-gutter-md">
+      <div class="w-full max-w-md rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary p-gutter-md flex flex-col gap-gutter-sm relative">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="inline-block w-2 h-2 rounded-full bg-system-cyan"></span>
+            <h2 id="cv-overlay-title" class="font-mono text-label-sm text-light-primary dark:text-dark-primary uppercase" data-design-text-token="label-sm">[ CV VISION // PUSH-UP DETECTOR ]</h2>
+          </div>
+          <button type="button" onclick="closeCameraOverlay()" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm uppercase">
+            <span data-design-text-token="label-sm">Close</span>
+          </button>
+        </div>
+
+        <!-- Viewfinder Frame with Pose Skeleton SVG -->
+        <div class="relative aspect-video w-full rounded-sm overflow-hidden border border-system-cyan bg-dark-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw_6nocZ6O1wF3PxAXSt6qRdNn4hXQfLPAhjoOIuwBPdU2vJ5WvuUZZ1mc5HC0h50VykVOUpmiEiwm6Mbp9ynsmyPbFQp7wIq7Q-BjqD5XtvJ3q074QOgvWJWdAl5FC0LOBJubgV4ds0lB5JPUQC6s7XfoBSHkElHGc9xQPDuM8SPkokKzTk04ohU5u138ylpexJohuowoW4xRF1VOjE67faZPQW9p9NbBKlFtkBYlXnILDQnRQsI" alt="Push-up machine vision camera feed" class="w-full h-full object-cover opacity-80" data-stitch-original-src="e0bd8309f50b7961===../../images/cv_pushup_feed.jpg">
+          <svg viewBox="0 0 320 180" class="absolute inset-0 w-full h-full" aria-hidden="true">
+            <!-- Pose Skeleton Wireframe -->
+            <line x1="88" y1="78" x2="148" y2="90" stroke="#0EA5E9" stroke-width="2.5"></line>
+            <line x1="148" y1="90" x2="215" y2="112" stroke="#0EA5E9" stroke-width="2.5"></line>
+            <line x1="148" y1="90" x2="132" y2="128" stroke="#4ADE80" stroke-width="2.5"></line>
+            <line x1="132" y1="128" x2="138" y2="152" stroke="#4ADE80" stroke-width="2.5"></line>
+            <circle cx="76" cy="72" r="7" fill="none" stroke="#0EA5E9" stroke-width="2"></circle>
+            <circle cx="88" cy="78" r="4" fill="#0EA5E9"></circle>
+            <circle cx="148" cy="90" r="4" fill="#0EA5E9"></circle>
+            <circle cx="215" cy="112" r="4" fill="#0EA5E9"></circle>
+            <circle cx="132" cy="128" r="4" fill="#4ADE80"></circle>
+            <circle cx="138" cy="152" r="4" fill="#4ADE80"></circle>
+          </svg>
+          <div class="absolute top-gutter-xs left-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest/90 font-mono text-label-sm text-success uppercase">
+            ELBOW: 88° · FORM: OPTIMAL
+          </div>
+          <div class="absolute bottom-gutter-xs right-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-lowest/90 font-mono text-label-sm text-dark-primary tabular-nums uppercase">
+            REPS: <span id="overlay-pushup-count">65 / 100</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="incrementPushups(1)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary font-label text-label-lg uppercase">
+            <span data-design-text-token="label-lg">Detect +1</span>
+          </button>
+          <button type="button" onclick="incrementPushups(10)" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg uppercase">
+            <span data-design-text-token="label-lg">Detect +10</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let pushups = 65;
+    let runKm = 3.2;
+    let streakBroken = false;
+    let restoresLeft = 5;
+
+    function openCameraOverlay() {
+      document.getElementById('cv-camera-overlay').hidden = false;
+    }
+
+    function closeCameraOverlay() {
+      document.getElementById('cv-camera-overlay').hidden = true;
+    }
+
+    function handleStreakRestore() {
+      const statusEl = document.getElementById('streak-pet-status');
+      const allowanceEl = document.getElementById('restore-allowance');
+      const btn = document.getElementById('streak-restore-btn');
+      if (!streakBroken) {
+        if (restoresLeft <= 0) return;
+        streakBroken = true;
+        statusEl.textContent = 'STREAK BROKEN TODAY // RESTORE AVAILABLE';
+        statusEl.classList.remove('text-light-primary', 'dark:text-dark-primary');
+        statusEl.classList.add('text-light-error', 'dark:text-dark-error');
+        btn.querySelector('span').textContent = 'Restore Streak';
+        btn.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary');
+        btn.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+      } else {
+        streakBroken = false;
+        restoresLeft = Math.max(0, restoresLeft - 1);
+        statusEl.textContent = '14D STREAK RESTORED // +14% SUMMON POWER';
+        statusEl.classList.remove('text-light-error', 'dark:text-dark-error');
+        statusEl.classList.add('text-light-primary', 'dark:text-dark-primary');
+        allowanceEl.textContent = restoresLeft + ' / 5 LEFT THIS MONTH';
+        btn.querySelector('span').textContent = restoresLeft > 0 ? 'Test Break' : '0 Left';
+        btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+        btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary');
+        if (restoresLeft === 0) btn.disabled = true;
+      }
+    }
+
+    function completeCard(card, titleEl, btn) {
+      card.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container');
+      card.classList.add('bg-light-surface-container-lowest', 'dark:bg-dark-surface-container-lowest', 'opacity-70');
+      if (titleEl) {
+        titleEl.classList.remove('text-light-on-surface', 'dark:text-dark-on-surface');
+        titleEl.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'line-through');
+      }
+      if (btn) {
+        btn.textContent = 'Completed';
+        btn.disabled = true;
+        btn.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary', 'border-light-primary', 'dark:border-dark-primary');
+        btn.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+      }
+    }
+
+    function incrementPushups(step) {
+      if (pushups >= 100) return;
+      pushups = Math.min(100, pushups + (step || 10));
+      document.getElementById('pushup-count').textContent = pushups + ' / 100';
+      const overlayCount = document.getElementById('overlay-pushup-count');
+      if (overlayCount) overlayCount.textContent = pushups + ' / 100';
+      document.getElementById('pushup-bar').style.width = pushups + '%';
+      if (pushups === 100) {
+        document.getElementById('pushup-sensor-status').textContent = 'CV VISION DETECTOR · VERIFIED';
+        completeCard(document.getElementById('pushup-card'), document.getElementById('pushup-title'), document.getElementById('pushup-btn'));
+      }
+    }
+
+    function incrementRun() {
+      if (runKm >= 5.0) return;
+      runKm = Math.min(5.0, +(runKm + 1.0).toFixed(1));
+      document.getElementById('run-count').textContent = runKm.toFixed(1) + ' / 5.0 km';
+      document.getElementById('run-bar').style.width = ((runKm / 5.0) * 100) + '%';
+      if (runKm >= 5.0) {
+        completeCard(document.getElementById('run-card'), document.getElementById('run-title'), document.getElementById('run-btn'));
+      }
+    }
+
+    function toggleNewMissionForm() {
+      const form = document.getElementById('new-mission-form');
+      form.hidden = !form.hidden;
+    }
+
+    function addCustomMission(event) {
+      event.preventDefault();
+      const input = document.getElementById('mission-title-input');
+      const title = input.value.trim();
+      if (!title) return;
+      const list = document.getElementById('intel-mission-list');
+      const card = document.createElement('article');
+      card.className = 'p-gutter-md rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm';
+      card.innerHTML =
+        '<header class="flex items-center justify-between gap-gutter-sm">' +
+        '<h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface"></h3>' +
+        '<span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0 / 1</span>' +
+        '</header>' +
+        '<footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">' +
+        '<span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+1 INT // +35 XP</span>' +
+        '<button type="button" onclick="markCleared(this)" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg uppercase">Complete</button>' +
+        '</footer>';
+      card.querySelector('h3').textContent = title;
+      list.prepend(card);
+      input.value = '';
+      toggleNewMissionForm();
+    }
+
+    function markCleared(btn) {
+      const card = btn.closest('article');
+      const titleEl = card ? card.querySelector('h3') : null;
+      completeCard(card, titleEl, btn);
+    }
+  </script>
+
+
+</body></html>

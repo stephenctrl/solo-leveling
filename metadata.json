@@ -1,0 +1,6 @@
+{
+  "name": "SL System — Solo Leveling Tracker",
+  "description": "Gamified fitness and study RPG system featuring status radar allocation, daily quests with CV push-up detection, dungeon boss raids, shadow pet gacha summons, and hunter rankings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

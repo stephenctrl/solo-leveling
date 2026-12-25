@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-system-cyan: #0EA5E9;
+  --color-success: #4ADE80;
+  --color-on-success: #052E16;
+
+  --color-light-primary: #006591;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0EA5E9;
+  --color-light-on-primary-container: #003751;
+  --color-light-secondary: #3C627D;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #B8DFFE;
+  --color-light-on-secondary-container: #3D637D;
+  --color-light-tertiary: #8A5100;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #DE8712;
+  --color-light-on-tertiary-container: #4D2B00;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F6FAFF;
+  --color-light-on-background: #171C20;
+  --color-light-surface: #F6FAFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F4FA;
+  --color-light-surface-container: #EAEEF4;
+  --color-light-surface-container-high: #E4E8EE;
+  --color-light-on-surface: #171C20;
+  --color-light-on-surface-variant: #3E4850;
+  --color-light-outline: #6E7881;
+  --color-light-outline-variant: #BEC8D2;
+
+  --color-dark-primary: #89CEFF;
+  --color-dark-on-primary: #00344D;
+  --color-dark-primary-container: #0EA5E9;
+  --color-dark-on-primary-container: #003751;
+  --color-dark-secondary: #A5CBE9;
+  --color-dark-on-secondary: #04344C;
+  --color-dark-secondary-container: #234B64;
+  --color-dark-on-secondary-container: #94BAD7;
+  --color-dark-tertiary: #FFB86E;
+  --color-dark-on-tertiary: #492900;
+  --color-dark-tertiary-container: #DE8712;
+  --color-dark-on-tertiary-container: #4D2B00;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #0F1418;
+  --color-dark-on-background: #DEE3E9;
+  --color-dark-surface: #0F1418;
+  --color-dark-surface-container-lowest: #0A0F13;
+  --color-dark-surface-container-low: #171C20;
+  --color-dark-surface-container: #1B2024;
+  --color-dark-surface-container-high: #252B2F;
+  --color-dark-on-surface: #DEE3E9;
+  --color-dark-on-surface-variant: #BEC8D2;
+  --color-dark-outline: #88929B;
+  --color-dark-outline-variant: #3E4850;
+
+  --font-display: "Wix Madefor Display", sans-serif;
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-title: "Wix Madefor Display", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Source Code Pro", monospace;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
