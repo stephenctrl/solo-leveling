@@ -3,12 +3,13 @@ import {
   Award,
   ClipboardCheck,
   Moon,
+  Settings,
   Sparkles,
   Sun,
   Swords,
   X,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import type { NavTab, RankTier, SystemToast } from '../types/game';
 
 interface AppShellProps {
@@ -19,6 +20,7 @@ interface AppShellProps {
   playerRank: RankTier;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  onOpenSettings: () => void;
   toasts: SystemToast[];
   onDismissToast: (id: string) => void;
   children: ReactNode;
@@ -40,15 +42,55 @@ export function AppShell({
   playerRank,
   theme,
   onToggleTheme,
+  onOpenSettings,
   toasts,
   onDismissToast,
   children,
 }: AppShellProps) {
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const ticking = useRef(false);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
+    const onScroll = () => {
+      if (ticking.current) return;
+      ticking.current = true;
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY.current;
+
+        if (currentY <= 48) {
+          setHeaderHidden(false);
+        } else if (delta > 6 && currentY > 64) {
+          setHeaderHidden(true);
+        } else if (delta < -6) {
+          setHeaderHidden(false);
+        }
+
+        lastScrollY.current = currentY;
+        ticking.current = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setHeaderHidden(false);
+  }, [activeTab]);
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
-      {/* Shared Top Bar: 3 clean zones on desktop, compact on mobile */}
-      <header className="sticky top-0 z-30 h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
-        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+      {/* Auto-collapsing Top Bar */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-30 h-14 bg-light-surface-container-lowest/95 dark:bg-dark-surface-container-lowest/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant transform transition-transform duration-200 ease-out will-change-transform ${
+          headerHidden ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
+        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-6">
           {/* Zone 1: Wordmark */}
           <button
             type="button"
@@ -84,9 +126,9 @@ export function AppShell({
             })}
           </nav>
 
-          {/* Zone 3: Compact player telemetry + theme action */}
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
+          {/* Zone 3: Rank telemetry + Settings + Theme toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap mr-1">
               <span
                 className={
                   streakBroken
@@ -94,13 +136,21 @@ export function AppShell({
                     : undefined
                 }
               >
-                {streakBroken ? 'Streak broken' : `${streakDays}D streak`}
+                {streakBroken ? 'Penalty active' : `${streakDays}D streak`}
               </span>
               <span aria-hidden="true">·</span>
               <span className="text-light-primary dark:text-dark-primary font-medium">
                 {playerRank}
               </span>
             </div>
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              aria-label="Open settings"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary hover:border-light-primary dark:hover:border-dark-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-system-cyan"
+            >
+              <Settings className="w-4 h-4" aria-hidden="true" />
+            </button>
             <button
               type="button"
               onClick={onToggleTheme}
@@ -118,7 +168,7 @@ export function AppShell({
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 pb-24 lg:pb-10">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-24 lg:pb-12">
         {children}
       </main>
 

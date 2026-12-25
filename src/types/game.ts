@@ -4,7 +4,22 @@ export type StatKey = 'str' | 'spd' | 'agi' | 'vit' | 'int' | 'per';
 
 export type RankTier = 'E-RANK' | 'D-RANK' | 'C-RANK' | 'B-RANK' | 'A-RANK' | 'S-RANK';
 
-export type LeaderboardScope = 'Global' | 'Guild' | 'Friends';
+export type GateType =
+  | 'Standard Gate'
+  | 'Instant Dungeon'
+  | 'Red Gate'
+  | 'Double Dungeon';
+
+export type ShadowTier =
+  | 'Normal'
+  | 'Elite'
+  | 'Knight'
+  | 'Elite Knight'
+  | 'General'
+  | 'Marshal'
+  | 'Grand Marshal';
+
+export type RegistryScope = 'Korea' | 'Global' | 'National';
 
 export interface PlayerStats {
   str: number;
@@ -13,6 +28,17 @@ export interface PlayerStats {
   vit: number;
   int: number;
   per: number;
+}
+
+export interface DailyTargets {
+  stage: number;
+  label: string;
+  pushups: number;
+  situps: number;
+  squats: number;
+  runKm: number;
+  repStep: number;
+  runStepKm: number;
 }
 
 export interface IntelMission {
@@ -30,18 +56,22 @@ export interface SkillItem {
   id: string;
   name: string;
   rank: RankTier;
+  kind: 'Active' | 'Passive' | 'Monarch';
   level: number;
   owned: boolean;
   upgradeCostBase: number;
   duplicateShards: number;
-  scalingStat: 'INT & AGI' | 'SPD' | 'STR & VIT' | 'INT & PER';
+  scalingStat: string;
   description: string;
+  sourceLore: string;
 }
 
 export interface ShadowPetItem {
   id: string;
   name: string;
+  origin: string;
   rank: RankTier;
+  shadowTier: ShadowTier;
   level: number;
   owned: boolean;
   upgradeCostBase: number;
@@ -53,7 +83,11 @@ export interface ShadowPetItem {
 
 export interface DungeonBoss {
   id: string;
+  monsterId: string;
   name: string;
+  title: string;
+  dungeonName: string;
+  gateType: GateType;
   rank: RankTier;
   floor: string;
   maxHp: number;
@@ -63,25 +97,31 @@ export interface DungeonBoss {
   rewardStones: number;
   rewardXp: number;
   rewardShards: number;
+  lootDrop?: string;
+  minions: string[];
+  lore: string;
+  extractableShadowId?: string;
+  extracted?: boolean;
   clearedCount: number;
   image?: string;
-  accentColor: 'error' | 'secondary' | 'primary';
+  accentColor: 'error' | 'secondary' | 'primary' | 'tertiary';
 }
 
 export interface CombatLogEntry {
   id: string;
   text: string;
-  kind: 'info' | 'strike' | 'skill' | 'pet' | 'victory';
+  kind: 'info' | 'strike' | 'skill' | 'pet' | 'victory' | 'extract';
 }
 
-export interface HunterEntry {
+export interface RegistryHunter {
   id: string;
   name: string;
-  rank: RankTier;
-  status: 'ONLINE' | 'IN DUNGEON' | 'IDLE';
+  rank: RankTier | 'NATIONAL';
+  nation: string;
+  guild: string;
+  role: string;
   cp: number;
   level: number;
-  balancePct: number;
   isPlayer?: boolean;
 }
 
@@ -103,6 +143,7 @@ export interface SystemToast {
 }
 
 export interface GameState {
+  onboardingComplete: boolean;
   playerName: string;
   job: string;
   title: string;
@@ -122,22 +163,34 @@ export interface GameState {
   restoresLeft: number;
   maxRestoresPerMonth: number;
   resetSecondsRemaining: number;
+  dailyRewardClaimed: boolean;
 
   pushups: number;
   pushupsTarget: number;
-  squatsCompleted: boolean;
+  situps: number;
+  situpsTarget: number;
+  squats: number;
+  squatsTarget: number;
   runKm: number;
   runTargetKm: number;
+
+  studyMinutesTarget: number; // 0 = optional / disabled
+  studyMinutesCompleted: number;
+  studyRewardClaimed: boolean;
+
   intelMissions: IntelMission[];
 
   manaStones: number;
   shards: number;
-  equippedPetId: string;
+  collectedArtifacts: string[];
+  dungeonsClearedTotal: number;
+  equippedPetId: string | null;
   skills: SkillItem[];
   pets: ShadowPetItem[];
   lastPull: GachaPullRecord | null;
 
   activeBossId: string;
+  enteredGateId: string | null; // null = player is in Gate Lobby, monsters hidden
   bosses: DungeonBoss[];
   combatLog: CombatLogEntry[];
 

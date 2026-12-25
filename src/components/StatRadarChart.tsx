@@ -5,7 +5,14 @@ interface StatRadarChartProps {
   theme: 'dark' | 'light';
 }
 
-const RADAR_AXES: { key: keyof PlayerStats; label: string; angle: number; labelOffsetX: number; labelOffsetY: number; anchor: 'middle' | 'start' | 'end' }[] = [
+const RADAR_AXES: {
+  key: keyof PlayerStats;
+  label: string;
+  angle: number;
+  labelOffsetX: number;
+  labelOffsetY: number;
+  anchor: 'middle' | 'start' | 'end';
+}[] = [
   { key: 'str', label: 'STR', angle: -Math.PI / 2, labelOffsetX: 0, labelOffsetY: -14, anchor: 'middle' },
   { key: 'int', label: 'INT', angle: -Math.PI / 2 + (2 * Math.PI) / 5, labelOffsetX: 10, labelOffsetY: -2, anchor: 'start' },
   { key: 'vit', label: 'VIT', angle: -Math.PI / 2 + (4 * Math.PI) / 5, labelOffsetX: 8, labelOffsetY: 18, anchor: 'middle' },
@@ -17,7 +24,8 @@ export function StatRadarChart({ stats, theme }: StatRadarChartProps) {
   const cx = 140;
   const cy = 125;
   const maxR = 82;
-  const maxVal = Math.max(60, stats.str, stats.int, stats.vit, stats.agi, stats.spd);
+  const peak = Math.max(stats.str, stats.int, stats.vit, stats.agi, stats.spd);
+  const maxVal = Math.max(20, Math.ceil(peak / 10) * 10 + 10);
 
   const ringPoints = (scale: number) =>
     RADAR_AXES.map((axis) => {

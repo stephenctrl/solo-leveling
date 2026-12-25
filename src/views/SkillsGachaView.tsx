@@ -1,7 +1,8 @@
 import { Lock, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import { BitArtSprite } from '../components/BitArtSprite';
 import { SafeImage } from '../components/SafeImage';
-import { ASSETS } from '../data/initialData';
+import { ASSETS } from '../data/assets';
 import type { GameState } from '../types/game';
 import {
   computePetStreakBonusPct,
@@ -50,14 +51,13 @@ export function SkillsGachaView({
           </div>
           <div className="absolute bottom-3 left-4 right-4">
             <h1 className="font-display text-2xl sm:text-[28px] font-bold text-dark-on-surface uppercase">
-              Summon Gate
+              Rune &amp; Shadow Gate
             </h1>
           </div>
         </div>
 
         <div className="lg:col-span-6 p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div className="flex flex-col gap-3">
-            {/* Pool Selector */}
             <div className="grid grid-cols-2 gap-1 p-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant">
               <button
                 type="button"
@@ -68,7 +68,7 @@ export function SkillsGachaView({
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
-                Skills Pool
+                Skill Runes
               </button>
               <button
                 type="button"
@@ -79,12 +79,12 @@ export function SkillsGachaView({
                     : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface'
                 }`}
               >
-                Shadow Pets
+                Shadow Army
               </button>
             </div>
 
             <p className="font-body text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Summon combat skills or Shadow Pets. Duplicate pulls automatically convert into Shards to upgrade &amp; evolve your roster.
+              Spend Mana Stones earned from Daily Quests and randomly generated Dungeons to unlock canon skills and Shadow Soldiers. Duplicates convert into upgrade Shards.
             </p>
           </div>
 
@@ -143,7 +143,7 @@ export function SkillsGachaView({
         </div>
       </section>
 
-      {/* Bottom 2-Column Split: Skill Grimoire & Shadow Pets */}
+      {/* Bottom 2-Column Split: Canon Skill Grimoire & Shadow Army */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Skill Grimoire */}
         <section className="flex flex-col gap-3">
@@ -152,7 +152,7 @@ export function SkillsGachaView({
               Skill Grimoire
             </h2>
             <span className="font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">
-              Duplicate copies convert to upgrade shards
+              {state.skills.filter((s) => s.owned).length} / {state.skills.length} canon skills unlocked
             </span>
           </div>
 
@@ -163,39 +163,50 @@ export function SkillsGachaView({
               return (
                 <article
                   key={skill.id}
-                  className={`p-4 rounded-sm border flex flex-col gap-3 ${
+                  className={`p-4 rounded-sm border flex flex-col gap-2.5 ${
                     !skill.owned
-                      ? 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant opacity-70'
+                      ? 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant opacity-75'
                       : skill.rank === 'S-RANK'
                         ? 'bg-light-surface-container dark:bg-dark-surface-container border-light-primary dark:border-dark-primary'
                         : 'bg-light-surface-container dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <h3 className="font-title text-[15px] font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
-                        {skill.name}
-                      </h3>
-                      <span
-                        className={`px-2 py-0.5 rounded-sm font-mono text-[11px] font-semibold uppercase shrink-0 ${
-                          skill.rank === 'S-RANK'
-                            ? 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container'
-                            : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
-                        }`}
-                      >
-                        {skill.rank}
-                      </span>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <BitArtSprite
+                        category="skill"
+                        id={skill.id}
+                        size={44}
+                        label={skill.name}
+                        className="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest shrink-0"
+                      />
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-title text-[15px] font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
+                            {skill.name}
+                          </h3>
+                          <span
+                            className={`px-2 py-0.5 rounded-sm font-mono text-[11px] font-semibold uppercase shrink-0 ${
+                              skill.rank === 'S-RANK'
+                                ? 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container'
+                                : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
+                            }`}
+                          >
+                            {skill.rank}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs text-light-primary dark:text-dark-primary tabular-nums">
+                          {skill.owned ? `LV. ${skill.level}` : skill.kind}
+                        </span>
+                      </div>
                     </div>
-                    <span className="font-mono text-xs text-light-primary dark:text-dark-primary tabular-nums shrink-0">
-                      {skill.owned ? `LV. ${skill.level}` : 'Locked'}
-                    </span>
                   </div>
 
                   <p className="font-body text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                    {skill.description}{' '}
-                    <span className="font-mono text-xs">
-                      (Scales with {skill.scalingStat})
-                    </span>
+                    {skill.description}
+                  </p>
+                  <p className="font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    {skill.kind} · Scales with {skill.scalingStat} · {skill.sourceLore}
                   </p>
 
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
@@ -220,7 +231,7 @@ export function SkillsGachaView({
                     ) : (
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">
                         <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                        Pull from Skills Pool to unlock
+                        Pull from Skill Runes to unlock
                       </span>
                     )}
                   </div>
@@ -230,14 +241,14 @@ export function SkillsGachaView({
           </div>
         </section>
 
-        {/* Shadow Pets */}
+        {/* Shadow Army */}
         <section id="shadow-summons" className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <h2 className="font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface uppercase">
-              Shadow Pets
+              Shadow Army
             </h2>
             <span className="font-mono text-xs text-light-primary dark:text-dark-primary uppercase">
-              Streak {state.streakDays}D · Stronger every consecutive day
+              {state.pets.filter((p) => p.owned).length} / {state.pets.length} extracted · {state.streakDays}D streak scaling
             </span>
           </div>
 
@@ -255,9 +266,9 @@ export function SkillsGachaView({
               return (
                 <article
                   key={pet.id}
-                  className={`p-4 rounded-sm border flex flex-col gap-3 ${
+                  className={`p-4 rounded-sm border flex flex-col gap-2.5 ${
                     !pet.owned
-                      ? 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant opacity-70'
+                      ? 'bg-light-surface-container-low dark:bg-dark-surface-container-low border-light-outline-variant dark:border-dark-outline-variant opacity-75'
                       : isEquipped
                         ? 'bg-light-surface-container dark:bg-dark-surface-container border-light-primary dark:border-dark-primary'
                         : 'bg-light-surface-container dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant'
@@ -265,11 +276,12 @@ export function SkillsGachaView({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <SafeImage
-                        src={pet.image}
-                        alt={`Shadow Pet ${pet.name}`}
-                        fallbackLabel={pet.name}
-                        className="w-12 h-12 rounded-sm object-cover border border-light-outline-variant dark:border-dark-outline-variant shrink-0"
+                      <BitArtSprite
+                        category="pet"
+                        id={pet.id}
+                        size={48}
+                        label={`Shadow Soldier ${pet.name}`}
+                        className="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface-container-lowest shrink-0"
                       />
                       <div className="flex flex-col gap-0.5 min-w-0">
                         <div className="flex items-center gap-2">
@@ -283,18 +295,18 @@ export function SkillsGachaView({
                                 : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'
                             }`}
                           >
-                            {pet.rank}
+                            {pet.shadowTier}
                           </span>
                         </div>
                         <span className="font-mono text-xs text-light-primary dark:text-dark-primary uppercase">
                           {pet.owned
                             ? `${isEquipped ? 'Equipped · ' : ''}+${bonusPct}% streak power`
-                            : 'Locked companion'}
+                            : `Origin: ${pet.origin}`}
                         </span>
                       </div>
                     </div>
                     <span className="font-mono text-xs text-light-primary dark:text-dark-primary tabular-nums shrink-0">
-                      {pet.owned ? `LV. ${pet.level}` : '—'}
+                      {pet.owned ? `LV. ${pet.level}` : pet.rank}
                     </span>
                   </div>
 
@@ -335,7 +347,7 @@ export function SkillsGachaView({
                     ) : (
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">
                         <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                        Pull from Shadow Pets Pool to unlock
+                        Extract in Dungeon or summon
                       </span>
                     )}
                   </div>
